@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DEMON STORE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav-shell" aria-label="Main navigation">
+        <a class="brand" href="#store" aria-label="DEMON STORE home">
+          <span class="brand-mark">DS</span>
+          <span>
+            <strong>DEMON STORE</strong>
+            <small>Next-Gen Minecraft Store</small>
+          </span>
+        </a>
+        <div class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#store">Store</a>
+          <a href="#gateway">Gateway</a>
+          <a href="payment.html">Payment</a>
+          <a href="#admin">Admin</a>
+        </div>
+        <div class="auth-actions">
+          <a href="login.html">Login</a>
+          <a class="register-link" href="register.html">Register</a>
+        </div>
+        <button class="cart-toggle" id="cartToggle" type="button" aria-label="Open cart">
+          Cart <span id="cartCount">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="store">
+        <div class="hero-copy">
+          <p class="eyebrow">Instant Delivery • Auto Rank Support</p>
+          <h1><span>Next-Gen</span> Minecraft Store</h1>
+          <p class="hero-text">
+            Buy premium ranks, crates, coins, and server boosts with a fast cart flow, UPI payment, and support-ready checkout.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-button" href="register.html">Get Started</a>
+            <a class="primary-button" href="#products">Shop Items</a>
+            <a class="ghost-button" href="payment.html">Payment Gateway</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong>99.98%</strong><span>Uptime</span></div>
+            <div><strong>Instant</strong><span>Delivery</span></div>
+            <div><strong>UPI</strong><span>Ready</span></div>
+          </div>
+        </div>
+        <div class="server-panel" aria-label="Server status">
+          <div>
+            <span class="status-dot"></span>
+            Online now
+          </div>
+          <strong>play.demonstore.fun</strong>
+          <dl>
+            <div>
+              <dt>Players</dt>
+              <dd>128/500</dd>
+            </div>
+            <div>
+              <dt>Mode</dt>
+              <dd>Lifesteal</dd>
+            </div>
+            <div>
+              <dt>Region</dt>
+              <dd>India</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section-shell feature-section" id="features">
+        <div class="section-heading centered">
+          <p class="eyebrow">Why Choose Us</p>
+          <h2>Fast, secure, and made for Minecraft servers</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span>⚡</span>
+            <h3>Fast Delivery</h3>
+            <p>Clean checkout flow made for rank delivery after payment confirmation.</p>
+          </article>
+          <article class="feature-card">
+            <span>🔒</span>
+            <h3>Secure Store</h3>
+            <p>Login, register, cart, and payment pages styled like a premium marketplace.</p>
+          </article>
+          <article class="feature-card">
+            <span>💳</span>
+            <h3>UPI Gateway</h3>
+            <p>QR payment with your UPI ID and WhatsApp support for order confirmation.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-shell">
+        <div class="section-heading">
+          <p class="eyebrow">Featured Store</p>
+          <h2>Ranks and items</h2>
+        </div>
+        <div class="product-grid" id="products"></div>
+        <div class="product-detail-panel" id="productDetail" hidden></div>
+      </section>
+
+      <section class="checkout-band" id="gateway">
+        <div class="checkout-layout">
+          <div>
+            <p class="eyebrow">Payment Gateway</p>
+            <h2>Seamless UPI checkout</h2>
+            <p>
+              Add an item to cart, review your order, then proceed to the QR payment page. Players can contact support on WhatsApp after payment.
+            </p>
+            <div class="gateway-methods">
+              <div><strong>UPI</strong><span>7003341138@fam</span></div>
+              <div><strong>QR</strong><span>Scan and pay</span></div>
+              <div><strong>Support</strong><span>WhatsApp ready</span></div>
+            </div>
+          </div>
+          <form class="checkout-card" id="checkoutForm">
+            <label>
+              Minecraft username
+              <input id="username" name="username" placeholder="Steve123" required />
+            </label>
+            <label>
+              Selected package
+              <select id="packageSelect" name="package"></select>
+            </label>
+            <div class="payment-summary">
+              <span>Total</span>
+              <strong id="checkoutTotal">₹0</strong>
+            </div>
+            <div class="qr-wrap">
+              <img id="qrCode" alt="UPI QR code" />
+              <div>
+                <span>Pay to</span>
+                <strong id="upiDisplay">7003341138@fam</strong>
+                <small id="upiNote">Scan QR or open your UPI app.</small>
+              </div>
+            </div>
+            <a class="primary-button full" id="upiPayButton" href="#" target="_blank" rel="noreferrer">Open UPI App</a>
+          </form>
+        </div>
+      </section>
+
+      <section class="section-shell admin-section" id="admin">
+        <div class="section-heading">
+          <p class="eyebrow">Admin Panel</p>
+          <h2>Customize items and prices</h2>
+        </div>
+        <div class="admin-layout">
+          <form class="admin-form" id="adminForm">
+            <label>
+              Store name
+              <input id="storeName" name="storeName" placeholder="DEMON STORE" />
+            </label>
+            <label>
+              UPI ID
+              <input id="upiId" name="upiId" placeholder="yourname@upi" />
+            </label>
+            <label>
+              Product name
+              <input id="productName" name="productName" placeholder="Titan Rank" required />
+            </label>
+            <div class="form-row">
+              <label>
+                Price
+                <input id="productPrice" name="productPrice" inputmode="numeric" pattern="[0-9]*" placeholder="499" required />
+              </label>
+              <label>
+                Type
+                <select id="productType" name="productType">
+                  <option>Rank</option>
+                  <option>Crate</option>
+                  <option>Coins</option>
+                  <option>Bundle</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              Benefits
+              <textarea id="productBenefits" name="productBenefits" rows="3" placeholder="VIP kit, /fly, special tag" required></textarea>
+            </label>
+            <button class="primary-button full" id="saveProduct" type="submit">Add Product</button>
+            <button class="ghost-button full" id="resetStore" type="button">Reset Demo Store</button>
+          </form>
+          <div class="admin-list" id="adminList" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" hidden>
+      <div class="cart-panel">
+        <div class="cart-head">
+          <div>
+            <p class="eyebrow">Your Cart</p>
+            <h2>Selected items</h2>
+          </div>
+          <button class="close-button" id="closeCart" type="button" aria-label="Close cart">x</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-total">
+          <span>Total</span>
+          <strong id="cartTotal">₹0</strong>
+        </div>
+        <a class="primary-button full" id="proceedToPay" href="payment.html">Proceed to Pay</a>
+      </div>
+    </aside>
+
+    <footer class="site-footer">
+      <span>DEMON STORE</span>
+      <span>Demo store template. Connect a real payment gateway before accepting live payments.</span>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
